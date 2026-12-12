@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FINORA | Wallet Management</title>
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        body {
+            background: #f5f7fb;
+            color: #172033;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin: 0;
+        }
+
+        .btn {
+            border: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .primary {
+            background: #12233d;
+            color: white;
+        }
+
+        .back {
+            background: #d4af37;
+            color: #081426;
+        }
+
+        .wallet-form, .wallet-section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .wallet-form {
+            display: none;
+        }
+
+        .wallet-form input,
+        .wallet-form select,
+        .wallet-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 16px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            box-sizing: border-box;
+        }
+
+        .wallet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .wallet-card {
+            background: #12233d;
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            border-left: 4px solid #d4af37;
+        }
+
+        .wallet-card h3 {
+            margin-top: 0;
+        }
+
+        .wallet-balance {
+            color: #d4af37;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .wallet-type {
+            color: #cbd5e1;
+            text-transform: capitalize;
+        }
+
+        .wallet-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 18px;
+        }
+
+        .edit-btn {
+            background: #d4af37;
+            color: #081426;
+        }
+
+        .delete-btn {
+            background: #dc2626;
+            color: white;
+        }
+
+        #statusMessage {
+            color: #64748b;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+
+        <header class="header">
+            <div>
+                <h1>Wallet Management</h1>
+                <p>Manage your financial wallets.</p>
+            </div>
+
+            <div>
+                <a href="../dashboard.html" class="btn back">
+                    Dashboard
+                </a>
+
+                <button id="showWalletForm" class="btn primary">
+                    + Add Wallet
+                </button>
+            </div>
+        </header>
+
+        <section class="wallet-form" id="walletForm">
+            <h2 id="formTitle">Create New Wallet</h2>
+
+            <form id="createWalletForm">
+                <label for="walletName">Wallet Name</label>
+                <input
+                    type="text"
+                    id="walletName"
+                    placeholder="e.g. Main Wallet"
+                    required
+                >
+
+                <label for="walletType">Wallet Type</label>
+                <select id="walletType" required>
+                    <option value="">Select wallet type</option>
+                    <option value="cash">Cash</option>
+                    <option value="bank">Bank Account</option>
+                    <option value="mobile_money">Mobile Money</option>
+                    <option value="savings">Savings</option>
+                    <option value="other">Other</option>
+                </select>
+
+                <label for="walletBalance">Initial Balance (ETB)</label>
+                <input
+                    type="number"
+                    id="walletBalance"
+                    min="0"
+                    step="0.01"
+                    value="0"
+                    required
+                >
+
+                <label for="walletDescription">Description</label>
+                <textarea
+                    id="walletDescription"
+                    rows="3"
+                    placeholder="Optional description"
+                ></textarea>
+
+                <button type="submit" class="btn primary">
+                    Save Wallet
+                </button>
+
+                <button type="button" id="cancelWalletForm" class="btn back">
+                    Cancel
+                </button>
+            </form>
+        </section>
+
+        <section class="wallet-section">
+            <h2>My Wallets</h2>
+            <p id="statusMessage">Wallets will appear here.</p>
+            <div class="wallet-grid" id="walletList"></div>
+        </section>
+
+    </main>
+
+    <script src="../js/wallets.js"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FINORA | Transaction History</title>
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        body {
+            background: #f5f7fb;
+            font-family: Arial, sans-serif;
+            color: #172033;
+        }
+
+        .page-container {
+            max-width: 1150px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .back-btn {
+            background: #12233d;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .filters input,
+        .filters select {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            min-width: 170px;
+        }
+
+        .table-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            color: #64748b;
+            background: #f8fafc;
+        }
+
+        .income {
+            color: #16a34a;
+            font-weight: bold;
+        }
+
+        .expense {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        #statusMessage {
+            padding: 15px 0;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="page-container">
+
+        <header class="page-header">
+            <div>
+                <h1>Transaction History</h1>
+                <p>View and manage your financial transactions.</p>
+            </div>
+
+            <a href="../dashboard.html" class="back-btn">
+                Back to Dashboard
+            </a>
+        </header>
+
+        <section class="filters">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search description..."
+            >
+
+            <select id="typeFilter">
+                <option value="all">All Transactions</option>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+            </select>
+
+            <input type="date" id="dateFilter">
+        </section>
+
+      
+<section class="table-card">
+    <p id="statusMessage">Loading transactions...</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Description</th>
+                <th>Amount</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody id="transactionTableBody"></tbody>
+    </table>
+</section>
+<script src="../js/transactions.js"></script>
+</body>
+</html>

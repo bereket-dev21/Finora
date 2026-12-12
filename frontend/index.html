@@ -1,0 +1,1007 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FINORA - Smart personal finance management. Track income, manage expenses and control your financial future.">
+    <meta name="theme-color" content="#080f1d">
+    <title>FINORA | Smart Finance Management</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #080f1d;
+            --surface: #101d30;
+            --surface-light: #16263c;
+            --gold: #d4af37;
+            --gold-light: #f4dc8b;
+            --white: #ffffff;
+            --muted: #9baabe;
+            --green: #5ad6a0;
+            --border: rgba(255,255,255,.09);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        .container {
+            width: min(1180px, 90%);
+            margin: auto;
+        }
+
+        /* NAVIGATION */
+
+        .topbar {
+            height: 85px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 0 5%;
+            background: rgba(8,15,29,.91);
+            backdrop-filter: blur(18px);
+        }
+
+        .logo {
+            font-family: 'Manrope', sans-serif;
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .navigation {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+        }
+
+        .navigation a {
+            color: var(--muted);
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        .navigation a:hover,
+        .navigation a.active {
+            color: var(--gold-light);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .login-btn {
+            color: white;
+            padding: 11px 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .signup-btn {
+            background: linear-gradient(135deg, var(--gold-light), #b88d23);
+            color: #101827;
+            padding: 12px 23px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 800;
+            transition: .3s;
+        }
+
+        .signup-btn:hover,
+        .primary-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px #d4af3740;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            color: white;
+            border: none;
+            font-size: 27px;
+            cursor: pointer;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 680px;
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            align-items: center;
+            gap: 60px;
+            padding: 90px 0 100px;
+            position: relative;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            background: #d4af3710;
+            filter: blur(100px);
+            border-radius: 50%;
+            top: 10%;
+            left: -200px;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: fadeUp .9s ease both;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--gold-light);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 24px;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 25px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .hero h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(43px, 5.5vw, 70px);
+            line-height: 1.12;
+            letter-spacing: -2px;
+            font-weight: 800;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span,
+        .section-heading h2 span {
+            color: var(--gold-light);
+        }
+
+        .hero-description {
+            max-width: 510px;
+            color: var(--muted);
+            line-height: 1.9;
+            font-size: 16px;
+            margin-bottom: 35px;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .primary-btn,
+        .secondary-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .primary-btn {
+            background: linear-gradient(135deg, var(--gold-light), #b88d23);
+            color: #101827;
+        }
+
+        .secondary-btn {
+            border: 1px solid #ffffff35;
+            color: white;
+        }
+
+        .secondary-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold-light);
+        }
+
+        .hero-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 42px;
+            margin-top: 55px;
+            padding-top: 28px;
+            border-top: 1px solid var(--border);
+        }
+
+        .hero-stats h3 {
+            font-family: 'Manrope', sans-serif;
+            color: var(--gold-light);
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .hero-stats p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* FINANCE VISUAL */
+
+        .hero-visual {
+            min-height: 440px;
+            display: grid;
+            place-items: center;
+            position: relative;
+            perspective: 1200px;
+            animation: fadeUp 1s .2s ease both;
+        }
+
+        .visual-glow {
+            position: absolute;
+            width: 330px;
+            height: 330px;
+            background: #d4af3718;
+            filter: blur(75px);
+            border-radius: 50%;
+        }
+
+        .finance-card {
+            width: min(100%, 410px);
+            padding: 30px;
+            border-radius: 22px;
+            border: 1px solid #d4af3750;
+            background: linear-gradient(145deg, #1c304b, #101c2e 75%);
+            box-shadow: 0 35px 90px #0008;
+            position: relative;
+            z-index: 2;
+            transform: rotateY(-9deg) rotateX(4deg);
+            transition: transform .3s ease;
+        }
+
+        .finance-card:hover {
+            transform: rotateY(0) rotateX(0) translateY(-5px);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .card-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: #d4af3720;
+            display: grid;
+            place-items: center;
+            color: var(--gold-light);
+            font-size: 23px;
+        }
+
+        .finance-card h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 38px;
+            margin: 27px 0 10px;
+            letter-spacing: -1px;
+        }
+
+        .balance-change {
+            color: var(--green);
+            font-size: 13px;
+        }
+
+        .chart {
+            height: 100px;
+            display: flex;
+            align-items: end;
+            gap: 10px;
+            margin: 35px 0 25px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .chart span {
+            flex: 1;
+            border-radius: 5px 5px 0 0;
+            background: linear-gradient(to top, #a77c1b, #f4dc8b);
+            opacity: .85;
+            animation: grow .9s ease both;
+        }
+
+        .chart span:nth-child(1) { height: 35%; }
+        .chart span:nth-child(2) { height: 55%; }
+        .chart span:nth-child(3) { height: 42%; }
+        .chart span:nth-child(4) { height: 75%; }
+        .chart span:nth-child(5) { height: 58%; }
+        .chart span:nth-child(6) { height: 90%; }
+        .chart span:nth-child(7) { height: 70%; }
+        .chart span:nth-child(8) { height: 100%; }
+
+        .card-bottom {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .card-bottom div {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .card-bottom span {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .card-bottom strong {
+            font-size: 18px;
+        }
+
+        .income-text {
+            color: var(--green);
+        }
+
+        .expense-text {
+            color: #ff8888;
+        }
+
+        .floating-label {
+            position: absolute;
+            z-index: 3;
+            right: -5px;
+            bottom: 28px;
+            padding: 15px 20px;
+            background: #1b2b40;
+            border: 1px solid #d4af3745;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px #0006;
+            color: var(--gold-light);
+            font-size: 13px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* FEATURES */
+
+        .features {
+            padding: 105px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 55px;
+        }
+
+        .section-heading .eyebrow {
+            justify-content: center;
+        }
+
+        .section-heading h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(30px, 4vw, 43px);
+            line-height: 1.25;
+            margin-bottom: 17px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .feature-card {
+            padding: 32px;
+            background: linear-gradient(145deg, #14243a, #0e192a);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            transition: .3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: #d4af3760;
+            box-shadow: 0 20px 40px #0003;
+        }
+
+        .feature-icon {
+            width: 53px;
+            height: 53px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: #d4af3718;
+            color: var(--gold-light);
+            font-size: 25px;
+            margin-bottom: 25px;
+        }
+
+        .feature-card h3 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 19px;
+            margin-bottom: 13px;
+        }
+
+        .feature-card p {
+            color: var(--muted);
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        /* ABOUT / CTA */
+
+        .about-section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .cta-box {
+            padding: 65px 25px;
+            border: 1px solid #d4af3740;
+            border-radius: 22px;
+            background:
+                radial-gradient(circle at 50% 0%, #d4af3718, transparent 60%),
+                linear-gradient(145deg, #14243a, #0e192a);
+        }
+
+        .cta-box h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(30px, 4vw, 43px);
+            margin-bottom: 15px;
+        }
+
+        .cta-box p {
+            color: var(--muted);
+            margin-bottom: 28px;
+            line-height: 1.8;
+        }
+
+        .cta-box .hero-actions {
+            justify-content: center;
+        }
+
+        /* FOOTER */
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 30px 0;
+        }
+
+        .footer-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        footer p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold-light);
+        }
+
+        /* ANIMATIONS */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        @keyframes grow {
+            from { height: 0; }
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding-top: 75px;
+            }
+
+            .hero-content {
+                text-align: center;
+            }
+
+            .hero-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-actions,
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                min-height: 420px;
+            }
+
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 650px) {
+            .topbar {
+                height: 72px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .navigation {
+                display: none;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                width: 100%;
+                padding: 22px 5%;
+                background: #101d30;
+                border-bottom: 1px solid var(--border);
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 22px;
+            }
+
+            .navigation.show {
+                display: flex;
+            }
+
+            .header-actions {
+                gap: 4px;
+            }
+
+            .login-btn {
+                padding: 9px;
+                font-size: 12px;
+            }
+
+            .signup-btn {
+                padding: 10px 12px;
+                font-size: 12px;
+            }
+
+            .logo {
+                font-size: 21px;
+            }
+
+            .hero {
+                padding-top: 65px;
+            }
+
+            .hero h1 {
+                font-size: 43px;
+            }
+
+            .hero-stats {
+                gap: 22px;
+            }
+
+            .hero-stats h3 {
+                font-size: 20px;
+            }
+
+            .finance-card {
+                padding: 23px;
+            }
+
+            .finance-card h2 {
+                font-size: 31px;
+            }
+
+            .floating-label {
+                right: 0;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features {
+                padding: 75px 0;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="topbar">
+
+        <a href="index.html" class="logo">
+            FIN<span>ORA.</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+            ☰
+        </button>
+
+        <nav class="navigation" id="navigation">
+            <a href="#home" class="active">Home</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="login.html" class="login-btn">Login</a>
+            <a href="pages/register.html" class="signup-btn">Get Started ↗</a>
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero container" id="home">
+
+            <div class="hero-content">
+
+                <span class="eyebrow">SMARTER FINANCIAL FUTURE</span>
+
+                <h1>
+                    Take Control of
+                    <span>Your Money.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Your money deserves a smarter strategy.
+                    Manage your income, track expenses and make
+                    confident financial decisions with FINORA.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="pages/register.html" class="primary-btn">
+                        Start Managing Money ↗
+                    </a>
+
+                    <a href="#features" class="secondary-btn">
+                        Explore Features
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+
+                    <div>
+                        <h3>24/7</h3>
+                        <p>Access Anywhere</p>
+                    </div>
+
+                    <div>
+                        <h3>Smart</h3>
+                        <p>Money Tracking</p>
+                    </div>
+
+                    <div>
+                        <h3>100%</h3>
+                        <p>Financial Visibility</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- FINANCIAL CARD -->
+            <div class="hero-visual">
+
+                <div class="visual-glow"></div>
+
+                <div class="finance-card" id="financeCard">
+
+                    <div class="card-top">
+                        <span>Financial Overview</span>
+                        <span class="card-icon">+</span>
+                    </div>
+
+                    <h2>Manage Smarter.</h2>
+
+                    <p class="balance-change">
+                         Your financial journey starts here
+                    </p>
+
+                    <div class="chart">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <div class="card-bottom">
+
+                        <div>
+                            <span>Income Tracking</span>
+                            <strong class="income-text">↗ Organized</strong>
+                        </div>
+
+                        <div>
+                            <span>Expense Control</span>
+                            <strong class="expense-text">↘ Managed</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+        <!-- FEATURES -->
+        <section class="features" id="features">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="eyebrow">WHY FINORA?</span>
+
+                    <h2>
+                        Everything You Need to
+                        <span>Manage Money.</span>
+                    </h2>
+
+                    <p>
+                        Powerful tools designed to make managing
+                        your personal finances simple and effective.
+                    </p>
+
+                </div>
+
+                <div class="feature-grid">
+
+                    <article class="feature-card">
+                        <div class="feature-icon">↗</div>
+                        <h3>Income Tracking</h3>
+                        <p>
+                            Monitor your income and understand
+                            where your money comes from.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">⌁</div>
+                        <h3>Expense Management</h3>
+                        <p>
+                            Track your spending and stay in
+                            control of your daily expenses.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">◷</div>
+                        <h3>Financial Reports</h3>
+                        <p>
+                            Understand your financial progress
+                            through organized reports.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">◈</div>
+                        <h3>Multiple Wallets</h3>
+                        <p>
+                            Organize and manage your money
+                            across multiple wallets.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">▤</div>
+                        <h3>Transaction History</h3>
+                        <p>
+                            Keep track of your financial activity
+                            in one convenient place.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">✧</div>
+                        <h3>Simple Dashboard</h3>
+                        <p>
+                            See your financial overview with
+                            a clean and easy-to-use dashboard.
+                        </p>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ABOUT / ACCOUNT CTA -->
+        <section class="about-section container" id="about">
+
+            <div class="cta-box">
+
+                <span class="eyebrow">YOUR FINANCIAL SPACE</span>
+
+                <h2>
+                    Make Every Money Decision
+                    <span style="color:#f4dc8b;">Count.</span>
+                </h2>
+
+                <p>
+                    Start organizing your finances today.
+                    Create your account and take control of your money.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="pages/register.html" class="primary-btn">
+                        Create Your Account ↗
+                    </a>
+
+                    <a href="login.html" class="secondary-btn">
+                        Login to Dashboard
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="container footer-content">
+
+            <a href="index.html" class="logo">
+                FIN<span>ORA.</span>
+            </a>
+
+            <p>© 2026 FINORA. Smart Finance Management.</p>
+
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#features">Features</a>
+                <a href="login.html">Login</a>
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script>
+        // MOBILE NAVIGATION
+        const menuToggle = document.getElementById("menuToggle");
+        const navigation = document.getElementById("navigation");
+
+        menuToggle.addEventListener("click", () => {
+            const isOpen = navigation.classList.toggle("show");
+
+            menuToggle.setAttribute("aria-expanded", isOpen);
+            menuToggle.textContent = isOpen ? "✕" : "☰";
+        });
+
+        // CLOSE MENU AFTER CLICKING A LINK
+        document.querySelectorAll(".navigation a").forEach(link => {
+            link.addEventListener("click", () => {
+                navigation.classList.remove("show");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.textContent = "☰";
+            });
+        });
+
+        // SUBTLE 3D CARD MOVEMENT
+        const financeCard = document.getElementById("financeCard");
+
+        if (window.matchMedia("(hover: hover)").matches) {
+            financeCard.addEventListener("mousemove", event => {
+                const rect = financeCard.getBoundingClientRect();
+
+                const x = event.clientX - rect.left;
+                const y = event.clientY - rect.top;
+
+                const rotateY = ((x / rect.width) - 0.5) * 10;
+                const rotateX = ((y / rect.height) - 0.5) * -10;
+
+                financeCard.style.transform =
+                    `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+
+            financeCard.addEventListener("mouseleave", () => {
+                financeCard.style.transform =
+                    "rotateY(-9deg) rotateX(4deg)";
+            });
+        }
+    </script>
+
+</body>
+</html>
