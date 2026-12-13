@@ -23,15 +23,17 @@ const PORT = process.env.PORT || 5000;
 app.use(helmet());
 
 // CORS
-app.use(cors({
+const corsOptions = {
     origin: [
         "http://127.0.0.1:5500",
         "http://localhost:5500",
         "https://finora-frontend-w83p.onrender.com"
     ],
     credentials: true
-}));
-}));
+};
+
+app.use(cors(corsOptions));
+app.options(/.*/, cors(corsOptions));
 
 // MIDDLEWARE
 app.use(express.json({ limit: "10kb" }));
