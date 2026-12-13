@@ -4,7 +4,7 @@
 // FINORA DASHBOARD CONFIGURATION
 // =============================================
 
-const FINORA_API_URL = "http://localhost:5000/api";
+const FINORA_API_URL = "https://finora-vkgi.onrender.com/api";
 const FINORA_USER_ID = sessionStorage.getItem("userId");
 
 console.log("FINORA USER ID:", FINORA_USER_ID);

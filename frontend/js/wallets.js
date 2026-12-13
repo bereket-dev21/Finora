@@ -1,7 +1,7 @@
 
 "use strict";
 
-const API_URL = "http://localhost:5000/api/wallets";
+const API_URL = "https://finora-vkgi.onrender.com/api/wallets";
 const userId = sessionStorage.getItem("userId") || "1";
 
 let wallets = [];

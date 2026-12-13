@@ -1,7 +1,7 @@
 
 "use strict";
 
-const API_URL = "http://localhost:5000/api";
+const API_URL = "https://finora-vkgi.onrender.com/api";
 
 const loginForm = document.getElementById("loginForm");
 const registerForm = document.getElementById("registerForm");
