@@ -31,6 +31,7 @@ app.use(cors({
     ],
     credentials: true
 }));
+}));
 
 // MIDDLEWARE
 app.use(express.json({ limit: "10kb" }));
